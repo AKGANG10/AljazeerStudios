@@ -1,5 +1,5 @@
 import { Hero } from "@/components/hero/Hero";
-import { HomeExperience } from "@/components/scenes/HomeExperience";
+import { SceneDirector } from "@/components/scenes/SceneDirector";
 import { HomeMotion } from "@/components/scenes/HomeMotion";
 import { Positioning } from "@/components/sections/Positioning";
 import { Capabilities } from "@/components/sections/Capabilities";
@@ -23,7 +23,7 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }} />
-      <HomeExperience />
+      <SceneDirector preset="home" />
       <Hero />
       <Positioning />
       <Capabilities />

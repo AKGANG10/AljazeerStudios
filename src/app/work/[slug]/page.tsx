@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProjectVisual } from "@/components/sections/ProjectVisual";
+import { ProjectMedia } from "@/components/sections/ProjectMedia";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { PlaceholderTag, SectionLabel } from "@/components/ui/SectionLabel";
 import { Arrow } from "@/components/ui/ArrowLink";
 import { Reveals } from "@/components/ui/Reveals";
+import { SceneDirector } from "@/components/scenes/SceneDirector";
 import { getNextProject, getProject, projects } from "@/content/projects";
 
 // Every slug is prerendered from generateStaticParams; no streamed shell needed.
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
     title: `${project.name} — ${project.discipline}`,
     description: project.summary,
     alternates: { canonical: `/work/${project.slug}` },
-    // Placeholder case studies should not be indexed until approved.
-    robots: { index: false, follow: true },
+    // Concept placeholders should not be indexed until replaced.
+    ...(project.placeholder ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -43,7 +44,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   return (
     <article className="relative z-10">
-      <header className="pb-16 pt-[calc(var(--header-h)+5rem)] md:pt-[calc(var(--header-h)+8rem)]">
+      <SceneDirector preset="case" />
+      <header id="page-hero" className="pb-16 pt-[calc(var(--header-h)+5rem)] md:pt-[calc(var(--header-h)+8rem)]">
         <div className="container-x">
           <nav aria-label="Breadcrumb" className="label text-muted">
             <Link href="/work" className="transition-colors hover:text-ink">
@@ -65,7 +67,18 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 <dd className="mt-2">{project.services.join(", ")}</dd>
               </div>
               <div className="col-span-2">
-                <PlaceholderTag />
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="label inline-flex items-center gap-2 border-b border-line-strong pb-1 text-ink transition-colors hover:border-accent hover:text-accent"
+                  >
+                    Visit live site <Arrow />
+                  </a>
+                ) : (
+                  <PlaceholderTag />
+                )}
               </div>
             </dl>
           </div>
@@ -73,12 +86,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       </header>
 
       <div className="container-x">
-        <div className="overflow-hidden border border-line">
-          <ProjectVisual
-            motif={project.motif}
-            label={`Abstract concept visual for ${project.name} (placeholder)`}
-            className="aspect-[16/9] h-auto w-full"
-          />
+        <div className="aspect-[16/10] overflow-hidden border border-line bg-surface">
+          <ProjectMedia project={project} priority sizes="100vw" />
         </div>
       </div>
 
@@ -108,17 +117,23 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
 
-      <section aria-label="Gallery" className="container-x grid gap-6 md:grid-cols-2">
-        {(["Detail A", "Detail B"] as const).map((d, i) => (
-          <figure key={d} data-reveal className="overflow-hidden border border-line">
-            <ProjectVisual
-              motif={project.motif}
-              label={`${project.name} gallery placeholder ${i + 1}`}
-              className={`aspect-[4/5] h-auto w-full ${i === 0 ? "scale-150" : "scale-[2.2] origin-top-left"}`}
-            />
-            <figcaption className="label border-t border-line px-4 py-3 text-muted">Gallery placeholder — {d}</figcaption>
-          </figure>
-        ))}
+      <section aria-label="Gallery" className="container-x grid gap-6 md:grid-cols-12">
+        <figure data-reveal className="overflow-hidden border border-line bg-surface md:col-span-8">
+          <div className="aspect-[16/10]">
+            <ProjectMedia project={project} variant="detail" sizes="(min-width: 768px) 66vw, 100vw" />
+          </div>
+          <figcaption className="label border-t border-line px-4 py-3 text-muted">
+            {project.images ? "Desktop — detail" : "Gallery placeholder"}
+          </figcaption>
+        </figure>
+        <figure data-reveal className="overflow-hidden border border-line bg-surface md:col-span-4">
+          <div className="aspect-[390/844]">
+            <ProjectMedia project={project} variant="mobile" sizes="(min-width: 768px) 33vw, 100vw" />
+          </div>
+          <figcaption className="label border-t border-line px-4 py-3 text-muted">
+            {project.images ? "Mobile" : "Gallery placeholder"}
+          </figcaption>
+        </figure>
       </section>
 
       <section aria-label="Outcome" className="container-x py-24 md:py-32">
@@ -127,7 +142,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <span className="text-accent">06</span> — Outcome
           </h2>
           <p className="text-lead text-muted md:col-span-8 md:col-start-5">
-            Outcomes are published only once they are verified with the client. This concept has none to report.
+            {project.placeholder
+              ? "Outcomes are published only once verified. This concept has none to report."
+              : "Results are published only once verified with the client."}
           </p>
         </div>
       </section>

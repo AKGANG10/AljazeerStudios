@@ -1,8 +1,8 @@
 /**
- * PLACEHOLDER PORTFOLIO
- * These are concept projects used to demonstrate the work layouts.
- * They are not real clients and carry no results. Replace with approved
- * case studies before launch; `placeholder` drives the visible label.
+ * PORTFOLIO
+ * Shipped projects carry a live URL and real screenshots. Entries with
+ * `placeholder: true` are concept stand-ins (visibly labelled, noindex)
+ * to be replaced with approved work before launch. No invented metrics.
  */
 
 export type ProjectMotif = "arcs" | "terrain" | "grid" | "nodes";
@@ -15,71 +15,89 @@ export type Project = {
   summary: string;
   services: string[];
   technology: string[];
+  /** Live URL for shipped work. */
+  url?: string;
+  /** Real screenshots in /public/images/work (hero 16:10, detail 16:10, mobile 390×844). */
+  images?: { hero: string; detail: string; mobile: string };
+  /** Fallback generated visual for concept entries. */
   motif: ProjectMotif;
-  placeholder: true;
+  /** True only for concept entries that must be replaced before launch. */
+  placeholder: boolean;
   overview: string;
   challenge: string;
   approach: string;
   solution: string;
 };
 
+const shots = (key: string) => ({
+  hero: `/images/work/${key}-hero.webp`,
+  detail: `/images/work/${key}-detail.webp`,
+  mobile: `/images/work/${key}-mobile.webp`,
+});
+
 export const projects: Project[] = [
   {
-    slug: "meridian",
+    slug: "aurum",
     index: "01",
-    name: "Meridian",
-    discipline: "Web application",
-    summary: "A data-dense financial workspace, reorganised around a calm, legible interface.",
-    services: ["UI / UX", "Web Development"],
-    technology: ["Next.js", "TypeScript", "Design system"],
+    name: "Aurum",
+    discipline: "Luxury car rental · Dubai",
+    summary: "A cinematic rental house website where the fleet is browsed like a night drive through the city.",
+    services: ["UI / UX", "3D / WebGL Experiences", "Web Development"],
+    technology: ["WebGL", "Scroll choreography", "Responsive build"],
+    url: "https://candid-hamster-f12d9c.netlify.app/",
+    images: shots("candid"),
     motif: "arcs",
-    placeholder: true,
+    placeholder: false,
     overview:
-      "Concept brief: a web application where people monitor and act on complex financial information every day.",
+      "Aurum rents supercars, grand tourers and chauffeured flagships in Dubai, delivered to a hotel, villa or the airport.",
     challenge:
-      "Dense information competes for attention. The interface has to stay fast and readable while data volume grows.",
+      "Make a rental service feel like the experience it sells: premium, nocturnal and effortless, while keeping booking one step away.",
     approach:
-      "Map the core decisions users make, then design the information hierarchy around them before drawing a single screen.",
+      "An editorial, after-dark art direction with an interactive showroom: visitors browse the fleet directly, model by model.",
     solution:
-      "A modular component system with strict typographic rules, progressive disclosure and keyboard-first interactions.",
+      "A WebGL-driven site with a browsable fleet, a three-step booking process and a direct reservation path from every car.",
   },
   {
-    slug: "halcyon",
+    slug: "vensa-one",
     index: "02",
-    name: "Halcyon",
-    discipline: "Immersive brand experience",
-    summary: "A scroll-driven 3D narrative that lets a physical product be explored in the browser.",
+    name: "Vensa One",
+    discipline: "Landmark tower · Real estate",
+    summary: "A scroll-driven 3D presentation of a 28-storey, 130-metre landmark tower.",
     services: ["3D / WebGL Experiences", "Web Development"],
-    technology: ["Three.js", "React Three Fiber", "GSAP"],
+    technology: ["Three.js / WebGL", "Scroll storytelling", "Responsive build"],
+    url: "https://www.vensaone.com/",
+    images: shots("vensaone"),
     motif: "terrain",
-    placeholder: true,
+    placeholder: false,
     overview:
-      "Concept brief: a launch site where a physical product is presented as an explorable real-time scene.",
+      "Vensa One is a 28-storey, 130-metre tower offering Grade 'A' spaces. The site introduces the building before it is experienced in person.",
     challenge:
-      "Real-time 3D must feel cinematic on a high-end desktop and still load quickly on a mid-range phone.",
+      "Communicate the scale, design intent and quality of a building that visitors cannot yet walk through.",
     approach:
-      "One coherent scene, choreographed by scroll, with geometry and effects scaled to each device's capability.",
+      "Let the tower lead: a 3D model explored by scrolling, with the project story revealed alongside it.",
     solution:
-      "A single WebGL world with adaptive resolution, a reduced mobile scene and a full HTML fallback for every message.",
+      "An interactive tower presentation that pairs the 3D building with concise chapters on the project and its spaces.",
   },
   {
-    slug: "kestrel",
+    slug: "venus-aurelia",
     index: "03",
-    name: "Kestrel",
-    discipline: "Commerce platform",
-    summary: "A headless storefront built for speed, with an editorial layer for storytelling.",
-    services: ["Digital Products", "UI / UX"],
-    technology: ["Next.js", "Headless commerce", "Edge rendering"],
+    name: "Venus Aurelia 105",
+    discipline: "Yacht configurator · 3D",
+    summary: "A 32-metre hybrid motor yacht in real-time 3D, with hull and accent finishes that change live.",
+    services: ["3D / WebGL Experiences", "Digital Products", "UI / UX"],
+    technology: ["Three.js / WebGL", "Real-time configurator", "Multilingual"],
+    url: "https://venusaurelia.com/en",
+    images: shots("venusaurelia"),
     motif: "grid",
-    placeholder: true,
+    placeholder: false,
     overview:
-      "Concept brief: a commerce platform that combines product catalogue performance with editorial content.",
+      "The Venus Aurelia 105 is a 32-metre hybrid motor yacht for ten guests: silent on electric power in harbour, 26 knots at sea.",
     challenge:
-      "Editorial ambition usually slows commerce down. Both need to coexist without compromising checkout.",
+      "Present a bespoke vessel online in a way that matches the craftsmanship of the yacht itself, and invite configuration.",
     approach:
-      "Separate the content model from the catalogue, and design templates that share one grid and type system.",
+      "Treat the website as a guided tour: silhouette, exterior, aboard, atelier and specification, each as its own chapter.",
     solution:
-      "A headless architecture with statically prerendered pages, streamed personalisation and a flexible story builder.",
+      "A real-time 3D experience with a live atelier where hull and accent finishes can be changed, plus a full specification.",
   },
   {
     slug: "atlas",

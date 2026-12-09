@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page/PageHero";
+import { SceneDirector } from "@/components/scenes/SceneDirector";
 import { ProcessList } from "@/components/sections/Process";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <SceneDirector preset="services" />
       <PageHero
         index="S"
         label="Services"
@@ -25,8 +27,8 @@ export default function ServicesPage() {
 
       <section aria-label="Service list" className="relative z-10 pb-24 md:pb-36">
         <ol className="container-x border-t border-line">
-          {capabilities.map((c) => (
-            <li key={c.id} data-reveal className="service-row group border-b border-line">
+          {capabilities.map((c, i) => (
+            <li key={c.id} id={`service-${i}`} data-reveal className="service-row group border-b border-line">
               <div className="grid gap-6 py-10 transition-[padding] duration-700 ease-[var(--ease-out)] md:grid-cols-12 md:py-14 md:group-hover:pl-6">
                 <span className="label text-accent md:col-span-1">{c.index}</span>
                 <h2 className="font-display text-h2 uppercase transition-colors duration-500 group-hover:text-accent md:col-span-6">

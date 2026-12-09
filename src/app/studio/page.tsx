@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page/PageHero";
+import { SceneDirector } from "@/components/scenes/SceneDirector";
 import { ProcessList } from "@/components/sections/Process";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -31,6 +32,7 @@ const principles = [
 export default function StudioPage() {
   return (
     <>
+      <SceneDirector preset="studio" />
       <PageHero index="A" label="Studio" title="A digital engine" intro={site.description} />
 
       <section aria-label="Statement" className="relative z-10 py-16 md:py-24">

@@ -3,6 +3,7 @@ import { Archivo, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { SiteExperience } from "@/components/scenes/SiteExperience";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SmoothScroll />
+        <SiteExperience />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="relative outline-none">
           {children}

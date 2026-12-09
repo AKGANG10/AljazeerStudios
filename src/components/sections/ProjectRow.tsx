@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { PlaceholderTag } from "@/components/ui/SectionLabel";
 import { Arrow } from "@/components/ui/ArrowLink";
-import { ProjectVisual } from "./ProjectVisual";
+import { ProjectMedia } from "./ProjectMedia";
 
 /** Large editorial project composition (used on the homepage and /work). */
 export function ProjectRow({ project, flip = false }: { project: Project; flip?: boolean }) {
@@ -18,15 +18,11 @@ export function ProjectRow({ project, flip = false }: { project: Project; flip?:
         }`}
       >
         <div className="aspect-[16/10] transition-transform duration-[1400ms] ease-[var(--ease-out)] group-hover:scale-[1.035]">
-          <ProjectVisual
-            motif={project.motif}
-            label={`Abstract concept visual for ${project.name} (placeholder)`}
-            className="h-full w-full"
-          />
+          <ProjectMedia project={project} />
         </div>
         <span className="label absolute left-4 top-4 text-muted">{project.index}</span>
         <span className="label absolute bottom-4 right-4 flex translate-y-2 items-center gap-2 text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-          View concept <Arrow />
+          {project.placeholder ? "View concept" : "View project"} <Arrow />
         </span>
       </Link>
 
@@ -47,7 +43,7 @@ export function ProjectRow({ project, flip = false }: { project: Project; flip?:
             </span>
           ))}
         </div>
-        <PlaceholderTag className="mt-6" />
+        {project.placeholder ? <PlaceholderTag className="mt-6" /> : null}
       </div>
     </article>
   );

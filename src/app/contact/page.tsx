@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page/PageHero";
+import { SceneDirector } from "@/components/scenes/SceneDirector";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { process } from "@/content/process";
 import { site } from "@/content/site";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
+      <SceneDirector preset="contact" />
       <PageHero
         index="C"
         label="Contact"

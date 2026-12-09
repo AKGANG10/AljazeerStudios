@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page/PageHero";
+import { SceneDirector } from "@/components/scenes/SceneDirector";
 import { ProjectRow } from "@/components/sections/ProjectRow";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { Reveals } from "@/components/ui/Reveals";
@@ -14,11 +15,12 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
+      <SceneDirector preset="work" />
       <PageHero
         index="W"
         label="Work"
         title="Selected work"
-        intro="Concept projects that show how we structure and present work. They will be replaced by approved case studies."
+        intro="Websites, product experiences and real-time 3D, designed and engineered end to end."
       />
       <section aria-label="Projects" className="relative z-10 pb-32">
         <div className="container-x flex flex-col gap-28 md:gap-40">

@@ -64,6 +64,8 @@ export const rig = {
   current: { ...INTRO_STATE },
   /** Normalised pointer (-1..1), desktop only. */
   pointer: { x: 0, y: 0 },
+  /** Requests a frame when the canvas renders on demand (reduced motion). Set by the scene. */
+  invalidate: () => {},
 };
 
 export const RIG_KEYS = Object.keys(INTRO_STATE) as RigKey[];

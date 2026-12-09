@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import { EngineStack } from "./objects/EngineStack";
 import { Dust, Floor } from "./objects/Environment";
 import { CameraRig } from "./camera/CameraRig";
 import { PALETTE } from "./palette";
+import { rig } from "./rig";
 
 export type SceneProps = {
   quality: "high" | "low";
@@ -52,6 +53,12 @@ export function Scene({ quality, motion, onOpacity, onReady }: SceneProps) {
 function ReadySignal({ onReady, demand }: { onReady: () => void; demand: boolean }) {
   const frames = useRef(0);
   const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    rig.invalidate = () => invalidate();
+    return () => {
+      rig.invalidate = () => {};
+    };
+  }, [invalidate]);
   useFrame(() => {
     frames.current += 1;
     if (frames.current === 3) onReady();

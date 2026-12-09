@@ -9,14 +9,14 @@ import { INTRO_STATE, rig, RIG_KEYS, type RigState } from "@/three/rig";
  * scrolling backward or jumping (anchors, keyboard) is always correct.
  */
 
-type Anchor =
+export type Anchor =
   /** Element point `align` (0 top → 1 bottom) meets viewport point `at` (0 top → 1 bottom). */
   | { el: string; align: number; at: number }
   /** Progress (0 → 1) through a tall section whose content is sticky. */
   | { el: string; progress: number }
   | { top: true };
 
-type Keyframe = { anchor: Anchor; state: Partial<RigState>; ease?: string };
+export type Keyframe = { anchor: Anchor; state: Partial<RigState>; ease?: string };
 
 const caps = [0, 1, 2, 3, 4].map((i) => ({
   anchor: { el: `#cap-${i}`, align: 0.5, at: 0.5 },
@@ -33,7 +33,8 @@ const steps = [0, 1, 2, 3, 4].map((i) => {
   };
 });
 
-export const KEYFRAMES: Keyframe[] = [
+/** Homepage story: intro → positioning → capabilities → work → process → studio → contact. */
+export const HOME_KEYFRAMES: Keyframe[] = [
   { anchor: { top: true }, state: {} },
   {
     anchor: { el: "#positioning", align: 0.5, at: 0.5 },
@@ -146,10 +147,12 @@ export const KEYFRAMES: Keyframe[] = [
 ];
 
 /** Each keyframe inherits everything it doesn't override from the previous one. */
-function resolveStates(): RigState[] {
+export function resolveStates(keyframes: Keyframe[]): RigState[] {
   let prev: RigState = { ...INTRO_STATE };
-  return KEYFRAMES.map((k) => (prev = { ...prev, ...k.state }));
+  return keyframes.map((k) => (prev = { ...prev, ...k.state }));
 }
+
+const anchorExists = (a: Anchor) => "top" in a || !!document.querySelector(a.el);
 
 function anchorToScroll(anchor: Anchor, vh: number) {
   if ("top" in anchor) return 0;
@@ -164,14 +167,17 @@ function anchorToScroll(anchor: Anchor, vh: number) {
 export type Chapter = { id: string; label: string };
 
 type Options = {
-  chapters: Chapter[];
-  onChapter: (index: number) => void;
-  onProgress: (progress: number) => void;
+  keyframes: Keyframe[];
+  chapters?: Chapter[];
+  onChapter?: (index: number) => void;
+  onProgress?: (progress: number) => void;
 };
 
-export function createChoreography({ chapters, onChapter, onProgress }: Options) {
-  const states = resolveStates();
-  const eases = KEYFRAMES.map((k) => gsap.parseEase(k.ease ?? "power2.inOut"));
+export function createChoreography({ keyframes, chapters = [], onChapter, onProgress }: Options) {
+  // Keyframes whose anchor isn't on this page are skipped, never mis-placed.
+  const frames = keyframes.filter((k) => anchorExists(k.anchor));
+  const states = resolveStates(frames);
+  const eases = frames.map((k) => gsap.parseEase(k.ease ?? "power2.inOut"));
   let positions: number[] = [];
   let chapterTops: number[] = [];
   let activeChapter = -1;
@@ -181,7 +187,7 @@ export function createChoreography({ chapters, onChapter, onProgress }: Options)
     const vh = window.innerHeight;
     max = Math.max(1, ScrollTrigger.maxScroll(window));
     let prev = -Infinity;
-    positions = KEYFRAMES.map((k) => {
+    positions = frames.map((k) => {
       const y = Math.max(Math.min(Math.max(anchorToScroll(k.anchor, vh), 0), max), prev + 1);
       prev = y;
       return y;
@@ -194,7 +200,7 @@ export function createChoreography({ chapters, onChapter, onProgress }: Options)
 
   const apply = (y: number) => {
     // An update can arrive before the first refresh (e.g. restored scroll on reload).
-    if (positions.length !== KEYFRAMES.length) measure();
+    if (positions.length !== frames.length) measure();
     const last = positions.length - 1;
     let i = 0;
     while (i < last && y >= positions[i + 1]) i++;
@@ -209,9 +215,9 @@ export function createChoreography({ chapters, onChapter, onProgress }: Options)
     for (let j = 0; j < chapterTops.length; j++) if (chapterTops[j] <= probe) c = j;
     if (c !== activeChapter) {
       activeChapter = c;
-      onChapter(c);
+      onChapter?.(c);
     }
-    onProgress(y / max);
+    onProgress?.(y / max);
   };
 
   const trigger = ScrollTrigger.create({

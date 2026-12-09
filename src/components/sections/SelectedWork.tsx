@@ -18,7 +18,7 @@ export function SelectedWork() {
             </h2>
           </div>
           <p data-reveal className="self-end text-muted md:col-span-4">
-            Concept projects that demonstrate how we present work. Approved case studies will replace them.
+            Websites and real-time 3D experiences, designed and engineered end to end.
           </p>
         </div>
 
