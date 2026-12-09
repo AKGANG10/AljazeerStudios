@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { PageHero } from "@/components/page/PageHero";
+import { ProjectRow } from "@/components/sections/ProjectRow";
+import { ContactCTA } from "@/components/sections/ContactCTA";
+import { Reveals } from "@/components/ui/Reveals";
+import { projects } from "@/content/projects";
+
+export const metadata: Metadata = {
+  title: "Work",
+  description: "Selected work from ALJAZEER Studio: websites, web applications and interactive digital experiences.",
+  alternates: { canonical: "/work" },
+};
+
+export default function WorkPage() {
+  return (
+    <>
+      <PageHero
+        index="W"
+        label="Work"
+        title="Selected work"
+        intro="Concept projects that show how we structure and present work. They will be replaced by approved case studies."
+      />
+      <section aria-label="Projects" className="relative z-10 pb-32">
+        <div className="container-x flex flex-col gap-28 md:gap-40">
+          {projects.map((p, i) => (
+            <ProjectRow key={p.slug} project={p} flip={i % 2 === 1} />
+          ))}
+        </div>
+      </section>
+      <ContactCTA index="—" />
+      <Reveals />
+    </>
+  );
+}

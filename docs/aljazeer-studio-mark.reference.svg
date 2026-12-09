@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="title desc">
+<title id="title">ALJAZEER Studio logo</title>
+<desc id="desc">A geometric A and J inspired digital studio mark with ALJAZEER Studio wordmark.</desc>
+<rect width="900" height="220" fill="#08090B"/>
+<g transform="translate(28 28)" fill="none" stroke="#F4F4F0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M82 150 112 52l30 98M94 113h37"/>
+  <path d="M155 52h54v80c0 22-12 38-35 38-15 0-27-7-35-18"/>
+  <path d="M174 52v-18"/>
+</g>
+<text x="270" y="108" fill="#F4F4F0" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" letter-spacing="5">ALJAZEER</text>
+<text x="274" y="160" fill="#6DE7FF" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="500" letter-spacing="9">STUDIO</text>
+</svg>

@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+/* ── Design tokens ─────────────────────────────────────────────
+   Palette is centralised here; change these to re-theme the site. */
+:root {
+  --background: #08090b;
+  --surface: #101217;
+  --surface-2: #16191f;
+  --text: #f4f4f0;
+  --muted: #969aa3;
+  --line: rgb(255 255 255 / 0.12);
+  --line-strong: rgb(255 255 255 / 0.24);
+  --accent: #6de7ff;
+
+  --gutter: clamp(1.25rem, 3.6vw, 3.5rem);
+  --header-h: 4.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme inline {
+  --color-bg: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Fluid type scale */
+  --text-mega: clamp(3.6rem, 13.2vw, 15.5rem);
+  --text-mega--line-height: 0.86;
+  --text-display: clamp(2.9rem, 8.4vw, 9.25rem);
+  --text-display--line-height: 0.9;
+  --text-h2: clamp(2.1rem, 4.9vw, 5.25rem);
+  --text-h2--line-height: 0.98;
+  --text-h3: clamp(1.45rem, 2.3vw, 2.2rem);
+  --text-h3--line-height: 1.1;
+  --text-lead: clamp(1.125rem, 1.45vw, 1.4rem);
+  --text-lead--line-height: 1.45;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.2;
+
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+}
+
+/* ── Base ─────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--text);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--background);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Lenis smooth-scroll recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ── Utilities ────────────────────────────────────────────────── */
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  max-width: 120rem;
+}
+
+/* Wide, architectural display cut of Archivo */
+@utility font-display {
+  font-family: var(--font-sans);
+  font-variation-settings: "wdth" 112;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+}
+
+@utility font-wide {
+  font-variation-settings: "wdth" 118;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility hairline {
+  border-color: var(--line);
+}
+
+/* Masked line used by heading reveals */
+@utility line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+/* ── Motion-reveal initial states ─────────────────────────────
+   Only applied once JS has flagged the document (html.js) and the
+   user hasn't asked for reduced motion. A CSS fallback reveals
+   everything if the animation never runs. */
+html.js:not(.reduce-motion) [data-hero-line] > span {
+  transform: translate3d(0, 108%, 0);
+  animation: hero-fallback 0s 2.8s forwards;
+}
+html.js:not(.reduce-motion) [data-hero-fade] {
+  opacity: 0;
+  animation: fade-fallback 0s 2.8s forwards;
+}
+@keyframes hero-fallback {
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Film grain: a tiny tiled SVG noise, fixed above everything */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Header ───────────────────────────────────────────────────── */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(8 9 11 / 0.85), rgb(8 9 11 / 0));
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+.site-header[data-scrolled="true"]::before {
+  opacity: 1;
+}
+
+/* ── Menu dialog (native <dialog>, CSS-only enter/exit) ─────────── */
+.menu-dialog {
+  opacity: 0;
+  transition:
+    opacity 0.5s var(--ease-out),
+    overlay 0.5s allow-discrete,
+    display 0.5s allow-discrete;
+}
+.menu-dialog[open] {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
+}
+.menu-dialog .menu-link .line-mask > span {
+  transform: translate3d(0, 105%, 0);
+  transition: transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms + 100ms);
+}
+.menu-dialog[open] .menu-link .line-mask > span {
+  transform: none;
+  @starting-style {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+.menu-dialog .menu-foot {
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out) 0.45s;
+}
+.menu-dialog[open] .menu-foot {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* ── Home: capabilities active row (progressive enhancement) ───── */
+[data-cap-list][data-enhanced="true"] .cap-item .cap-title {
+  color: rgb(244 244 240 / 0.28);
+}
+[data-cap-list][data-enhanced="true"] .cap-item .cap-summary {
+  opacity: 0.35;
+}
+[data-cap-list][data-enhanced="true"] .cap-item.is-active .cap-title {
+  color: var(--text);
+}
+[data-cap-list][data-enhanced="true"] .cap-item.is-active .cap-summary {
+  opacity: 1;
+}
+[data-cap-list][data-enhanced="true"] .cap-item.is-active .cap-index {
+  color: var(--accent);
+}
+
+/* ── Home: process sticky stepper ─────────────────────────────── */
+.process-track {
+  height: 420svh;
+}
+.process-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.process-step h3,
+.process-step .process-summary {
+  transition:
+    color 0.6s var(--ease-out),
+    opacity 0.6s var(--ease-out),
+    max-height 0.8s var(--ease-out),
+    margin 0.8s var(--ease-out);
+}
+.process-summary {
+  margin-top: 0.75rem;
+  margin-left: 3.25rem;
+}
+[data-stepper][data-enhanced="true"] .process-step h3 {
+  color: rgb(244 244 240 / 0.22);
+}
+[data-stepper][data-enhanced="true"] .process-step .process-summary {
+  opacity: 0;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+}
+[data-stepper][data-enhanced="true"] .process-step.is-active h3 {
+  color: var(--text);
+}
+[data-stepper][data-enhanced="true"] .process-step.is-active .process-summary {
+  opacity: 1;
+  max-height: 8rem;
+  margin-top: 0.75rem;
+}
+html.reduce-motion .process-track {
+  height: auto;
+}
+html.reduce-motion .process-sticky {
+  position: static;
+  height: auto;
+}
+
+/* Scroll cue: a single accent tick travelling down a hairline */
+.scroll-cue > span {
+  animation: scroll-cue 2.4s var(--ease-in-out) infinite;
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(320%);
+  }
+}
