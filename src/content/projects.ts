@@ -99,6 +99,27 @@ export const projects: Project[] = [
     solution:
       "A real-time 3D experience with a live atelier where hull and accent finishes can be changed, plus a full specification.",
   },
+  {
+    slug: "wedding-documentary-events",
+    index: "04",
+    name: "Wedding Documentary Events",
+    discipline: "Décor & event studio · India",
+    summary: "An editorial website for a full-service wedding décor and event styling studio.",
+    services: ["UI / UX", "Web Development"],
+    technology: ["Next.js", "Responsive build", "Enquiry flow"],
+    url: "https://weddingdocumentaryevents.vercel.app/",
+    images: shots("wedding"),
+    motif: "nodes",
+    placeholder: false,
+    overview:
+      "Wedding Documentary Events designs and curates wedding décor and experiences, from engagement to reception, across India and destinations worldwide.",
+    challenge:
+      "Show the craft behind each celebration and turn interest into enquiries, without losing the emotion of real weddings.",
+    approach:
+      "An editorial structure that moves from philosophy to services, real work, concepts and process, ending in a clear enquiry.",
+    solution:
+      "A responsive site that presents the studio's principles, services and real weddings, with an enquiry path on every page.",
+  },
 ];
 
 export function getProject(slug: string) {
