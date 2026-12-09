@@ -5,7 +5,10 @@ import { ProcessList } from "@/components/sections/Process";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveals } from "@/components/ui/Reveals";
-import { capabilities } from "@/content/services";
+import { capabilities, pillars } from "@/content/services";
+import { Marquee } from "@/components/ui/Marquee";
+import { ScrubWords } from "@/components/ui/ScrubWords";
+import { PageMotion } from "@/components/scenes/PageMotion";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -35,15 +38,15 @@ export default function StudioPage() {
       <SceneDirector preset="studio" />
       <PageHero index="A" label="Studio" title="A digital engine" intro={site.description} />
 
-      <section aria-label="Statement" className="relative z-10 py-16 md:py-24">
+      <section id="statement" aria-label="Statement" className="relative z-10 py-16 md:py-24">
         <div className="container-x">
-          <p data-reveal className="max-w-5xl text-h2 font-medium tracking-[-0.02em]">
-            {site.statement}
+          <p data-scrub-words className="max-w-5xl text-h2 font-medium tracking-[-0.02em]">
+            <ScrubWords text={site.statement} />
           </p>
         </div>
       </section>
 
-      <section aria-labelledby="principles-heading" className="relative z-10 py-24 md:py-32">
+      <section id="philosophy" aria-labelledby="principles-heading" className="relative z-10 py-24 md:py-32">
         <div className="container-x">
           <SectionLabel index="01">Philosophy</SectionLabel>
           <h2 id="principles-heading" className="sr-only">
@@ -61,7 +64,7 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <section aria-labelledby="capabilities-heading" className="relative z-10 py-24 md:py-32">
+      <section id="studio-capabilities" aria-labelledby="capabilities-heading" className="relative z-10 py-24 md:py-32">
         <div className="container-x grid gap-16 md:grid-cols-12">
           <div className="md:col-span-8">
             <SectionLabel index="02">Capabilities</SectionLabel>
@@ -69,8 +72,8 @@ export default function StudioPage() {
               Capabilities
             </h2>
             <ul className="mt-10 border-t border-line">
-              {capabilities.map((c) => (
-                <li key={c.id} data-reveal className="flex items-baseline gap-6 border-b border-line py-5">
+              {capabilities.map((c, i) => (
+                <li key={c.id} id={`studio-cap-${i}`} data-reveal className="flex items-baseline gap-6 border-b border-line py-5">
                   <span className="label text-muted">{c.index}</span>
                   <span className="text-h3 font-medium tracking-[-0.015em]">{c.title}</span>
                 </li>
@@ -80,7 +83,7 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <section aria-labelledby="studio-process-heading" className="relative z-10 py-24 md:py-32">
+      <section id="studio-process" aria-labelledby="studio-process-heading" className="relative z-10 py-24 md:py-32">
         <div className="container-x">
           <SectionLabel index="03">Process</SectionLabel>
           <h2 id="studio-process-heading" className="font-display mb-16 mt-10 text-h2 uppercase">
@@ -90,8 +93,10 @@ export default function StudioPage() {
         </div>
       </section>
 
+      <Marquee words={pillars} className="relative z-10 pb-24 md:pb-36" />
       <ContactCTA index="—" />
       <Reveals />
+      <PageMotion />
     </>
   );
 }

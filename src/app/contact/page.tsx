@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/page/PageHero";
 import { SceneDirector } from "@/components/scenes/SceneDirector";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { PageMotion } from "@/components/scenes/PageMotion";
 import { process } from "@/content/process";
 import { site } from "@/content/site";
 
@@ -26,7 +27,7 @@ export default function ContactPage() {
           </>
         }
       />
-      <section aria-label="Project enquiry" className="relative z-10 pb-32">
+      <section id="enquiry" aria-label="Project enquiry" className="relative z-10 pb-32">
         <div className="container-x grid gap-16 md:grid-cols-12">
           <div className="md:col-span-7">
             <h2 className="label mb-10 text-muted">Project enquiry</h2>
@@ -56,6 +57,7 @@ export default function ContactPage() {
           </aside>
         </div>
       </section>
+      <PageMotion />
     </>
   );
 }

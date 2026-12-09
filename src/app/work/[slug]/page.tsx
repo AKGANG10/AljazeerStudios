@@ -6,6 +6,7 @@ import { ContactCTA } from "@/components/sections/ContactCTA";
 import { PlaceholderTag, SectionLabel } from "@/components/ui/SectionLabel";
 import { Arrow } from "@/components/ui/ArrowLink";
 import { Reveals } from "@/components/ui/Reveals";
+import { PageMotion } from "@/components/scenes/PageMotion";
 import { SceneDirector } from "@/components/scenes/SceneDirector";
 import { getNextProject, getProject, projects } from "@/content/projects";
 
@@ -54,7 +55,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <span aria-hidden> / </span>
             <span className="text-ink">{project.name}</span>
           </nav>
-          <h1 className="font-display mt-10 text-mega uppercase">{project.name}</h1>
+          <h1 data-hero-title className="font-display mt-10 text-mega uppercase">{project.name}</h1>
           <div className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-12">
             <p className="text-lead md:col-span-6">{project.summary}</p>
             <dl className="grid grid-cols-2 gap-6 md:col-span-5 md:col-start-8">
@@ -86,7 +87,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       </header>
 
       <div className="container-x">
-        <div className="aspect-[16/10] overflow-hidden border border-line bg-surface">
+        <div data-clip className="aspect-[16/10] overflow-hidden border border-line bg-surface">
           <ProjectMedia project={project} priority sizes="100vw" />
         </div>
       </div>
@@ -94,7 +95,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <section aria-label="Case study" className="container-x py-24 md:py-36">
         <div className="flex flex-col gap-16 md:gap-24">
           {chapters.map((c, i) => (
-            <div key={c.label} data-reveal className="grid gap-6 border-t border-line pt-8 md:grid-cols-12">
+            <div key={c.label} id={`chapter-${i}`} data-reveal className="grid gap-6 border-t border-line pt-8 md:grid-cols-12">
               <h2 className="label text-muted md:col-span-3">
                 <span className="text-accent">0{i + 1}</span> — {c.label}
               </h2>
@@ -117,8 +118,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
 
-      <section aria-label="Gallery" className="container-x grid gap-6 md:grid-cols-12">
-        <figure data-reveal className="overflow-hidden border border-line bg-surface md:col-span-8">
+      <section id="gallery" aria-label="Gallery" className="container-x grid gap-6 md:grid-cols-12">
+        <figure data-reveal data-clip className="overflow-hidden border border-line bg-surface md:col-span-8">
           <div className="aspect-[16/10]">
             <ProjectMedia project={project} variant="detail" sizes="(min-width: 768px) 66vw, 100vw" />
           </div>
@@ -126,7 +127,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             {project.images ? "Desktop — detail" : "Gallery placeholder"}
           </figcaption>
         </figure>
-        <figure data-reveal className="overflow-hidden border border-line bg-surface md:col-span-4">
+        <figure data-reveal data-clip className="overflow-hidden border border-line bg-surface md:col-span-4">
           <div className="aspect-[390/844]">
             <ProjectMedia project={project} variant="mobile" sizes="(min-width: 768px) 33vw, 100vw" />
           </div>
@@ -136,7 +137,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </figure>
       </section>
 
-      <section aria-label="Outcome" className="container-x py-24 md:py-32">
+      <section id="outcome" aria-label="Outcome" className="container-x py-24 md:py-32">
         <div data-reveal className="grid gap-6 border-t border-line pt-8 md:grid-cols-12">
           <h2 className="label text-muted md:col-span-3">
             <span className="text-accent">06</span> — Outcome
@@ -149,7 +150,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
 
-      <section aria-label="Next project" className="border-t border-line">
+      <section id="next-project" aria-label="Next project" className="relative z-10 border-t border-line">
         <Link href={`/work/${next.slug}`} className="group container-x flex flex-col gap-6 py-20 md:py-28">
           <SectionLabel>Next project</SectionLabel>
           <span className="font-display flex items-center justify-between gap-6 text-display uppercase transition-colors duration-500 group-hover:text-accent">
@@ -163,6 +164,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
       <ContactCTA index="—" />
       <Reveals />
+      <PageMotion />
     </article>
   );
 }

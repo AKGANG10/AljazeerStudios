@@ -14,7 +14,7 @@ export function PageHero({ label, index, title, intro, children }: Props) {
     <section id="page-hero" className="relative z-10 overflow-hidden pb-16 pt-[calc(var(--header-h)+5rem)] md:pb-24 md:pt-[calc(var(--header-h)+8rem)]">
       <div className="container-x relative">
         <SectionLabel index={index}>{label}</SectionLabel>
-        <h1 className="font-display mt-10 text-display uppercase md:max-w-[14ch]">{title}</h1>
+        <h1 data-hero-title className="font-display mt-10 text-display uppercase md:max-w-[14ch]">{title}</h1>
         {intro ? <p className="mt-10 max-w-xl text-lead text-muted">{intro}</p> : null}
         {children}
       </div>

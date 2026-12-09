@@ -2,6 +2,8 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { capabilities } from "@/content/services";
 import { site } from "@/content/site";
+import { Marquee } from "@/components/ui/Marquee";
+import { ScrubWords } from "@/components/ui/ScrubWords";
 
 const BAND = ["Design", "Engineer", "Experience", "Launch"];
 
@@ -11,7 +13,6 @@ const BAND = ["Design", "Engineer", "Experience", "Launch"];
  * with scroll, and the 3D engine twists into a helix and re-assembles.
  */
 export function Studio() {
-  const words = site.statement.split(" ");
   return (
     <section id="studio" aria-labelledby="studio-title" className="relative z-10 overflow-hidden pb-16 pt-32 md:pt-40">
       <div className="container-x">
@@ -21,12 +22,7 @@ export function Studio() {
           data-scrub-words
           className="mt-10 max-w-4xl text-h2 font-medium tracking-[-0.02em]"
         >
-          {words.map((w, i) => (
-            <span key={i} data-word className="inline-block">
-              {w}
-              {i < words.length - 1 ? " " : ""}
-            </span>
-          ))}
+          <ScrubWords text={site.statement} />
         </h2>
 
         <div className="mt-20 md:max-w-2xl">
@@ -53,21 +49,7 @@ export function Studio() {
         </div>
       </div>
 
-      <div aria-hidden data-marquee className="mt-28 select-none overflow-hidden whitespace-nowrap md:mt-36">
-        <div
-          data-marquee-track
-          className="font-display inline-block text-[clamp(4rem,12vw,13rem)] leading-none uppercase text-transparent [-webkit-text-stroke:1px_rgb(244_244_240/0.32)]"
-        >
-          {[0, 1, 2].map((r) =>
-            BAND.map((w) => (
-              <span key={`${r}-${w}`} className="mr-[0.35em]">
-                {w}
-                <span className="mx-[0.3em] text-accent [-webkit-text-stroke:0]">·</span>
-              </span>
-            )),
-          )}
-        </div>
-      </div>
+      <Marquee words={BAND} className="mt-28 md:mt-36" />
     </section>
   );
 }

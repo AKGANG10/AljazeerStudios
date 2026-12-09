@@ -5,14 +5,15 @@ import { Arrow } from "@/components/ui/ArrowLink";
 import { ProjectMedia } from "./ProjectMedia";
 
 /** Large editorial project composition (used on the homepage and /work). */
-export function ProjectRow({ project, flip = false }: { project: Project; flip?: boolean }) {
+export function ProjectRow({ project, flip = false, id }: { project: Project; flip?: boolean; id?: string }) {
   const href = `/work/${project.slug}`;
   return (
-    <article data-reveal className="group grid items-end gap-6 md:grid-cols-12 md:gap-8">
+    <article id={id} data-reveal className="group grid items-end gap-6 md:grid-cols-12 md:gap-8">
       <Link
         href={href}
         tabIndex={-1}
         aria-hidden
+        data-clip
         className={`relative block overflow-hidden border border-line bg-surface md:col-span-8 ${
           flip ? "md:order-2 md:col-start-5" : ""
         }`}

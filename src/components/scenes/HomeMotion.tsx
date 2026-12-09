@@ -1,6 +1,7 @@
 "use client";
 
 import { gsap, ScrollTrigger, useGSAP } from "@/animation/scroll";
+import { bindScrollEffects } from "@/animation/effects";
 import { prefersReducedMotion } from "@/lib/device";
 
 /**
@@ -28,21 +29,10 @@ export function HomeMotion() {
     // CSS fallback animations are no longer needed once GSAP owns these.
     gsap.set(["[data-hero-line] > span", "[data-hero-fade]"], { animation: "none" });
 
-    // Scene 02 — words light up with scroll (scrubbed, fully reversible).
-    gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((block) => {
-      gsap.fromTo(
-        block.querySelectorAll("[data-word]"),
-        { opacity: 0.14 },
-        {
-          opacity: 1,
-          ease: "none",
-          stagger: 0.5,
-          scrollTrigger: { trigger: block, start: "top 78%", end: "bottom 42%", scrub: 0.6 },
-        },
-      );
-    });
+    // Shared scrubbed effects: words, drifts, hairlines, media frames, band.
+    bindScrollEffects();
 
-    // Scene 06 — studio: statement drifts, capabilities rise as hairlines draw, band slides.
+    // Scene 06 — studio: statement drifts, capabilities rise as hairlines draw, (band via effects).
     gsap.to("#studio-title", {
       yPercent: -18,
       ease: "none",
@@ -60,16 +50,6 @@ export function HomeMotion() {
           0.1,
         );
     }
-    gsap.fromTo(
-      "[data-marquee-track]",
-      { xPercent: 0 },
-      {
-        xPercent: -33.3,
-        ease: "none",
-        scrollTrigger: { trigger: "[data-marquee]", start: "top bottom", end: "bottom top", scrub: 0.4 },
-      },
-    );
-
     // Scene 03 — the capability row crossing the viewport centre is active.
     const list = document.querySelector<HTMLElement>("[data-cap-list]");
     if (list) {

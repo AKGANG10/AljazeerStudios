@@ -5,6 +5,8 @@ import { ProcessList } from "@/components/sections/Process";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveals } from "@/components/ui/Reveals";
+import { Marquee } from "@/components/ui/Marquee";
+import { PageMotion } from "@/components/scenes/PageMotion";
 import { capabilities } from "@/content/services";
 
 export const metadata: Metadata = {
@@ -51,7 +53,9 @@ export default function ServicesPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="process-heading" className="relative z-10 pb-28 md:pb-40">
+      <Marquee words={["Design", "Build", "Scale"]} className="relative z-10 pb-24 md:pb-36" />
+
+      <section id="services-process" aria-labelledby="process-heading" className="relative z-10 pb-28 md:pb-40">
         <div className="container-x">
           <SectionLabel index="P">Process</SectionLabel>
           <h2 id="process-heading" className="font-display mb-16 mt-10 text-h2 uppercase">
@@ -63,6 +67,7 @@ export default function ServicesPage() {
 
       <ContactCTA index="—" />
       <Reveals />
+      <PageMotion />
     </>
   );
 }
