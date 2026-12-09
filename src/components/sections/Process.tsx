@@ -10,7 +10,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 export function Process() {
   return (
     <section id="process" aria-labelledby="process-title" className="process-track relative z-10">
-      <div className="process-sticky container-x flex flex-col justify-center py-24">
+      <div className="process-sticky container-x flex flex-col justify-end pb-12 pt-24 md:justify-center md:py-24">
         <SectionLabel index="05">Process</SectionLabel>
         <h2 id="process-title" className="sr-only">
           Process
@@ -20,9 +20,9 @@ export function Process() {
             <li key={step.title} className="process-step border-t border-line py-3 md:py-4">
               <div className="flex items-baseline gap-5">
                 <span className="label w-8 shrink-0 text-accent">{step.index}</span>
-                <h3 className="font-display text-[clamp(2rem,4.6vw,4.75rem)] leading-[0.95] uppercase">{step.title}</h3>
+                <h3 className="font-display text-[clamp(1.75rem,4.6vw,4.75rem)] leading-[0.95] uppercase">{step.title}</h3>
               </div>
-              <p className="process-summary ml-13 max-w-sm text-muted">{step.summary}</p>
+              <p className="process-summary max-w-sm text-muted">{step.summary}</p>
             </li>
           ))}
         </ol>

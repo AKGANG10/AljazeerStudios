@@ -34,7 +34,7 @@
   /* Fluid type scale */
   --text-mega: clamp(3.6rem, 13.2vw, 15.5rem);
   --text-mega--line-height: 0.86;
-  --text-display: clamp(2.9rem, 8.4vw, 9.25rem);
+  --text-display: clamp(2.4rem, 8.4vw, 9.25rem);
   --text-display--line-height: 0.9;
   --text-h2: clamp(2.1rem, 4.9vw, 5.25rem);
   --text-h2--line-height: 0.98;
@@ -262,7 +262,12 @@ html.js:not(.reduce-motion) [data-hero-fade] {
 
 /* ── Home: process sticky stepper ─────────────────────────────── */
 .process-track {
-  height: 420svh;
+  height: 340svh;
+}
+@media (min-width: 768px) {
+  .process-track {
+    height: 420svh;
+  }
 }
 .process-sticky {
   position: sticky;
@@ -280,6 +285,7 @@ html.js:not(.reduce-motion) [data-hero-fade] {
 .process-summary {
   margin-top: 0.75rem;
   margin-left: 3.25rem;
+  font-size: 0.9375rem;
 }
 [data-stepper][data-enhanced="true"] .process-step h3 {
   color: rgb(244 244 240 / 0.22);

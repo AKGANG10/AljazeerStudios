@@ -35,11 +35,11 @@ export function CameraRig({ motion, onOpacity }: Props) {
     // Portrait screens: pull back and centre the object behind the copy.
     const aspect = size.width / size.height;
     const portrait = aspect < 1;
-    const pull = portrait ? MathUtils.clamp(1.15 / aspect, 1, 2.1) : aspect < 1.3 ? 1.12 : 1;
+    const pull = portrait ? MathUtils.clamp(0.62 / aspect, 1, 1.45) : aspect < 1.3 ? 1.12 : 1;
     const center = portrait ? 0.85 : 0;
     const tx = MathUtils.lerp(current.tgtX, current.objX, center);
     const tz = MathUtils.lerp(current.tgtZ, current.objZ, center);
-    const ty = current.tgtY - (portrait ? 0.7 : 0);
+    const ty = current.tgtY + (portrait ? current.mY : 0);
 
     camera.position.set(
       tx + (current.camX - current.tgtX) * pull + pointer.x * 0.35,
@@ -49,7 +49,7 @@ export function CameraRig({ motion, onOpacity }: Props) {
     look.set(tx, ty, tz);
     camera.lookAt(look);
 
-    onOpacity(current.dim * (portrait ? 0.72 : 1));
+    onOpacity(current.dim * (portrait ? current.mdim : 1));
   });
 
   return null;

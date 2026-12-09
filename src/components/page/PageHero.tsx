@@ -15,7 +15,7 @@ export function PageHero({ label, index, title, intro, children }: Props) {
       <EngineGlyph />
       <div className="container-x relative">
         <SectionLabel index={index}>{label}</SectionLabel>
-        <h1 className="font-display mt-10 max-w-[14ch] text-display uppercase">{title}</h1>
+        <h1 className="font-display mt-10 text-display uppercase md:max-w-[14ch]">{title}</h1>
         {intro ? <p className="mt-10 max-w-xl text-lead text-muted">{intro}</p> : null}
         {children}
       </div>

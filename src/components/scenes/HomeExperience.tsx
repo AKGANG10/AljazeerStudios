@@ -90,7 +90,7 @@ export function HomeExperience() {
       <div
         ref={layerRef}
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-1000"
+        className="pointer-events-none fixed inset-x-0 top-0 z-0 h-lvh transition-opacity duration-1000"
       >
         {tier === "none" ? <ScenePoster /> : null}
         {webgl ? (

@@ -29,6 +29,10 @@ export type RigState = {
   launch: number;
   /** Scene visibility 0..1 (applied as canvas opacity). */
   dim: number;
+  /** Portrait only: extra visibility multiplier so copy stays legible over the scene. */
+  mdim: number;
+  /** Portrait only: vertical framing offset (negative = object sits higher on screen). */
+  mY: number;
 };
 
 export type RigKey = keyof RigState;
@@ -51,6 +55,8 @@ export const INTRO_STATE: RigState = {
   glow: 0.55,
   launch: 0,
   dim: 1,
+  mdim: 0.9,
+  mY: -0.75,
 };
 
 export const rig = {
