@@ -99,25 +99,6 @@ export const projects: Project[] = [
     solution:
       "A real-time 3D experience with a live atelier where hull and accent finishes can be changed, plus a full specification.",
   },
-  {
-    slug: "atlas",
-    index: "04",
-    name: "Atlas",
-    discipline: "Operations tool + automation",
-    summary: "An internal operations dashboard where repetitive work is handled by automated flows.",
-    services: ["AI & Automation", "Web Development"],
-    technology: ["TypeScript", "Workflow automation", "LLM integration"],
-    motif: "nodes",
-    placeholder: true,
-    overview:
-      "Concept brief: an internal tool that brings scattered operational tasks into one place and automates the routine ones.",
-    challenge:
-      "Automation must stay transparent. Teams need to see, approve and override what the system does.",
-    approach:
-      "Model each workflow as visible steps, with human checkpoints where judgement matters.",
-    solution:
-      "A dashboard of auditable automated flows, with AI-assisted triage that always explains its suggestions.",
-  },
 ];
 
 export function getProject(slug: string) {
