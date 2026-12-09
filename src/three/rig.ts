@@ -23,6 +23,8 @@ export type RigState = {
   focus: number;
   /** Highlight strength 0..1. */
   hl: number;
+  /** Staggered yaw per plate (radians); non-zero twists the stack into a helix. */
+  twist: number;
   /** Core beam intensity 0..1. */
   glow: number;
   /** Final "launch" energy 0..1. */
@@ -52,6 +54,7 @@ export const INTRO_STATE: RigState = {
   gate: 0,
   focus: -2,
   hl: 0,
+  twist: 0,
   glow: 0.55,
   launch: 0,
   dim: 1,

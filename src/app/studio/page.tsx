@@ -5,12 +5,12 @@ import { ProcessList } from "@/components/sections/Process";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveals } from "@/components/ui/Reveals";
-import { capabilities, technology } from "@/content/services";
+import { capabilities } from "@/content/services";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Studio",
-  description: "ALJAZEER Studio's philosophy, capabilities, technology and process.",
+  description: "ALJAZEER Studio's philosophy, capabilities and process.",
   alternates: { canonical: "/studio" },
 };
 
@@ -63,7 +63,7 @@ export default function StudioPage() {
 
       <section aria-labelledby="capabilities-heading" className="relative z-10 py-24 md:py-32">
         <div className="container-x grid gap-16 md:grid-cols-12">
-          <div className="md:col-span-6">
+          <div className="md:col-span-8">
             <SectionLabel index="02">Capabilities</SectionLabel>
             <h2 id="capabilities-heading" className="sr-only">
               Capabilities
@@ -77,23 +77,12 @@ export default function StudioPage() {
               ))}
             </ul>
           </div>
-          <div className="md:col-span-5 md:col-start-8">
-            <SectionLabel index="03">Technology</SectionLabel>
-            <h2 className="sr-only">Technology</h2>
-            <ul className="mt-10 flex flex-wrap gap-3">
-              {technology.map((t) => (
-                <li key={t} data-reveal className="label rounded-[2px] border border-line px-3 py-2 text-ink">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 
       <section aria-labelledby="studio-process-heading" className="relative z-10 py-24 md:py-32">
         <div className="container-x">
-          <SectionLabel index="04">Process</SectionLabel>
+          <SectionLabel index="03">Process</SectionLabel>
           <h2 id="studio-process-heading" className="font-display mb-16 mt-10 text-h2 uppercase">
             Discover to evolve
           </h2>

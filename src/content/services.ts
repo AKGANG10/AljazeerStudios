@@ -52,14 +52,3 @@ export const capabilities: Capability[] = [
 ];
 
 export const pillars = ["Design", "Build", "Scale"] as const;
-
-export const technology = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Three.js / WebGL",
-  "GSAP",
-  "Node.js",
-  "Tailwind CSS",
-  "Figma",
-] as const;

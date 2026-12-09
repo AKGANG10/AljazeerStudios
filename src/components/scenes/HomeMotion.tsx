@@ -29,19 +29,46 @@ export function HomeMotion() {
     gsap.set(["[data-hero-line] > span", "[data-hero-fade]"], { animation: "none" });
 
     // Scene 02 — words light up with scroll (scrubbed, fully reversible).
-    const words = gsap.utils.toArray<HTMLElement>("[data-scrub-words] [data-word]");
-    if (words.length) {
+    gsap.utils.toArray<HTMLElement>("[data-scrub-words]").forEach((block) => {
       gsap.fromTo(
-        words,
+        block.querySelectorAll("[data-word]"),
         { opacity: 0.14 },
         {
           opacity: 1,
           ease: "none",
           stagger: 0.5,
-          scrollTrigger: { trigger: "[data-scrub-words]", start: "top 78%", end: "bottom 42%", scrub: 0.6 },
+          scrollTrigger: { trigger: block, start: "top 78%", end: "bottom 42%", scrub: 0.6 },
         },
       );
+    });
+
+    // Scene 06 — studio: statement drifts, capabilities rise as hairlines draw, band slides.
+    gsap.to("#studio-title", {
+      yPercent: -18,
+      ease: "none",
+      scrollTrigger: { trigger: "#studio", start: "top bottom", end: "bottom top", scrub: true },
+    });
+    const caps = document.querySelector("[data-studio-caps]");
+    if (caps) {
+      gsap
+        .timeline({ scrollTrigger: { trigger: caps, start: "top 85%", end: "bottom 50%", scrub: 0.8 } })
+        .fromTo(caps.querySelectorAll("[data-cap-line]"), { scaleX: 0 }, { scaleX: 1, ease: "none", stagger: 0.15 }, 0)
+        .fromTo(
+          caps.querySelectorAll(".line-mask > span"),
+          { yPercent: 110 },
+          { yPercent: 0, ease: "power2.out", stagger: 0.15 },
+          0.1,
+        );
     }
+    gsap.fromTo(
+      "[data-marquee-track]",
+      { xPercent: 0 },
+      {
+        xPercent: -33.3,
+        ease: "none",
+        scrollTrigger: { trigger: "[data-marquee]", start: "top bottom", end: "bottom top", scrub: 0.4 },
+      },
+    );
 
     // Scene 03 — the capability row crossing the viewport centre is active.
     const list = document.querySelector<HTMLElement>("[data-cap-list]");

@@ -195,6 +195,7 @@ export function EngineStack({ quality, motion }: Props) {
         0,
       );
       p.rotation.z = gi * (Math.PI / 2);
+      p.rotation.y = (i - 2) * s.twist * (1 - gi);
       p.rotation.x = Math.sin(t * 0.5 + i) * 0.012 * s.explode;
 
       const frame = assets.frameMats[i];
@@ -206,7 +207,7 @@ export function EngineStack({ quality, motion }: Props) {
 
     assets.panelMat.opacity = 0.84 - s.gate * 0.5;
 
-    const railScale = Math.max(0.0001, 1 - smooth(s.gate * 2));
+    const railScale = Math.max(0.0001, (1 - smooth(s.gate * 2)) * (1 - smooth(Math.abs(s.twist) * 2.5)));
     for (let r = 0; r < 4; r++) {
       const rail = rails.current[r];
       if (!rail) continue;

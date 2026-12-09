@@ -102,8 +102,32 @@ export const HOME_KEYFRAMES: Keyframe[] = [
   },
   ...steps.slice(1),
   {
+    anchor: { el: "#studio", align: 0, at: 0.8 },
+    state: {
+      gate: 0,
+      explode: 0.85,
+      twist: 0.75,
+      hl: 0,
+      focus: -2,
+      objX: 2.3,
+      objY: 0.3,
+      objZ: 0,
+      rotY: 0.1,
+      camX: 7.2,
+      camY: 1.2,
+      camZ: 6.8,
+      tgtX: 0.4,
+      tgtY: 0.2,
+      tgtZ: 0,
+      glow: 0.9,
+      mdim: 0.4,
+      mY: -0.6,
+    },
+  },
+  {
     anchor: { el: "#studio", align: 0.5, at: 0.5 },
     state: {
+      twist: 0,
       gate: 0,
       explode: 0.3,
       hl: 0,
@@ -124,8 +148,13 @@ export const HOME_KEYFRAMES: Keyframe[] = [
     },
   },
   {
+    anchor: { el: "#studio", align: 1, at: 0.7 },
+    state: { twist: -0.35, explode: 0.6, rotY: 1.6, camX: 1.2, camY: 4.4, camZ: 10.4, glow: 0.8 },
+  },
+  {
     anchor: { el: "#contact", align: 0.5, at: 0.5 },
     state: {
+      twist: 0,
       explode: 0.95,
       objX: 0,
       objY: 0.9,
